@@ -4,7 +4,10 @@ import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 
 public class RobotClass {
@@ -14,6 +17,7 @@ public class RobotClass {
     public DcMotor backRight;
     public GoBildaPinpointDriver odo;
     double[] wheelSpeeds = {0, 0, 0, 0};
+
 
     public RobotClass(HardwareMap hardwareMap) {
         frontLeft = hardwareMap.get(DcMotor.class, "frontLeft");
@@ -58,5 +62,10 @@ public class RobotClass {
         frontRight.setPower(wheelSpeeds[2] / denominator);
         backRight.setPower(wheelSpeeds[3] / denominator);
 
+    }
+    public void drivetrainTelemetry (Telemetry telemetry) {
+        telemetry.addData("Heading (Deg)", "%.1f", getHeading(AngleUnit.DEGREES));
+        telemetry.addData("X value", "%.1f",odo.getPosX(DistanceUnit.INCH));
+        telemetry.addData("Y value", "%.1f", odo.getPosY(DistanceUnit.INCH));
     }
 }

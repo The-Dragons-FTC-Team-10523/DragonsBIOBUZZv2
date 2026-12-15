@@ -194,7 +194,7 @@ public class Cameras {
                 }
             }
         }
-        telemetry.update();
+
     }
 
     public void webcamStop() {

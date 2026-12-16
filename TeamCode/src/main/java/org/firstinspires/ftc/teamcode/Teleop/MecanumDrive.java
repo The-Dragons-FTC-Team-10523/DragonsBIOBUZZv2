@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.Teleop;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -11,7 +12,7 @@ import org.firstinspires.ftc.teamcode.Subsystems.Cameras;
 import org.firstinspires.ftc.teamcode.Subsystems.Intake;
 import org.firstinspires.ftc.teamcode.Subsystems.RobotClass;
 import org.firstinspires.ftc.teamcode.Subsystems.Turret;
-
+@TeleOp(name = "MecanumDrive", group = "TeleOp")
 public class MecanumDrive extends OpMode {
     public Turret turret;
     public Intake intake;
@@ -27,6 +28,10 @@ public class MecanumDrive extends OpMode {
     private boolean adjustingPollenTurret = false; // false = Nectar, true = Pollen
     @Override
     public void init() {
+
+        turret = new Turret(hardwareMap);
+        intake = new Intake(hardwareMap);
+        robotClass = new RobotClass(hardwareMap);
         turret.initiateFlywheels();
     }
     @Override

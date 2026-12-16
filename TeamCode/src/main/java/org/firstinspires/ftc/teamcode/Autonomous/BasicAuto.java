@@ -34,12 +34,12 @@ public class BasicAuto extends OpMode {
     private Follower follower;
     public static Turret turret;
     public static Intake intake;
-    private final PoseFactory p = PoseFactory.degrees();
-    private final Pose startPose = p.of( -1 + 72, 72 -(0.5), -0.1 - (Math.PI /2));
-    private final Pose secondPose = p.of( -29.9 + 72, 72 -(-0.2),-2.3 - Math.PI/2);
-    private final Pose thirdPose = p.of( -29.9 +72, 72 -(40.1), -2.4 - Math.PI/2);
-    private final Pose fourthPose = p.of( -79.5+72, 72 -(56.3),-178.6 - Math.PI/2);
-    //Pose convertedPose = new Pose(y + 72, 72 - x, heading - Math.PI / 2);
+    private final PoseFactory poseFactory = PoseFactory.degrees();
+
+    private final Pose startPose = poseFactory.of(62.4241, 8.5072, 180);
+    private final Pose secondPose = poseFactory.of(62.2551, 34.9857, 180);
+    private final Pose thirdPose = poseFactory.of(28.345, 35.0316, 180);
+    private final Pose fourthPose = poseFactory.of(18.2261, 100.2776, 180);
 
     private Path firstPath() {
         return line(startPose, secondPose).linear(startPose, secondPose);
@@ -53,12 +53,12 @@ public class BasicAuto extends OpMode {
 
 
 
-    Command startIntake = instant(() -> intake.intakeMotor.setPower(1.0));
+    Command startIntake = instant(() -> intake.intakeMotor.setPower(-1.0));
     Command startTransfer = instant(() -> intake.transferMotor.setPower(1));
     Command stopIntake = instant(() -> intake.intakeMotor.setPower(0));
     Command stopTransfer = instant(() -> intake.transferMotor.setPower(0));
     Command stopFlywheel = instant(() -> turret.flyPollen.setVelocity(0));
-    Command startFlywheel = instant(() -> turret.pollenShoot(true));
+    Command startFlywheel = instant(() -> turret.pollenShoot(false));
 
     //    public static Command shootPollen = sequential(
 //            startIntake(),
